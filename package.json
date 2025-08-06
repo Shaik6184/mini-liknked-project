@@ -7,11 +7,15 @@
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "server": "cd server && npm run dev",
     "client": "cd client && npm start",
-    "build": "cd client && npm run build",
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "cd server && npm run build",
+    "build:client": "cd client && npm run build",
     "start": "cd server && npm start",
     "install-all": "npm install && cd server && npm install && cd ../client && npm install",
     "setup": "node setup.js",
-    "db-setup": "cd server && node database-setup.js"
+    "db-setup": "cd server && node database-setup.js",
+    "vercel-build": "npm run build",
+    "deploy": "vercel --prod"
   },
   "keywords": ["linkedin", "community", "social", "platform", "fullstack", "react", "nodejs", "mongodb"],
   "author": "CIAAN Cyber Tech Intern",
